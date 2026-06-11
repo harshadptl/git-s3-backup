@@ -15,12 +15,26 @@ Backs up **all** git branches and tags to S3 over **HTTPS**. It is **append-only
 - **HTTPS only:** custom endpoints are rejected unless they start with `https://`; the AWS SDK uses HTTPS for standard endpoints (`DisableHTTPS = false`).
 - **Versioned keys:** every run writes to `prefix/<UTC-timestamp>/...`, so history accumulates rather than being clobbered.
 
+## Installation
+
+Requires **Go 1.23+**.
+
+```bash
+git clone https://github.com/harshadptl/git-s3-backup.git
+cd git-s3-backup
+make build
+# Binary is available at ./bin/backup
+```
+
+To install to your `GOBIN`:
+```bash
+make install
+```
+
 ## Usage
 
 ```bash
-go build -o git-s3-backup ./cmd/backup
-
-./git-s3-backup \
+./bin/backup \
   --repo /path/to/repo \
   --bucket my-backup-bucket \
   --region us-east-1 \
@@ -33,7 +47,7 @@ Or with environment variables:
 export GSB_REPO=/path/to/repo
 export GSB_BUCKET=my-backup-bucket
 export GSB_REGION=us-east-1
-./git-s3-backup
+./bin/backup
 ```
 
 ### Flags
